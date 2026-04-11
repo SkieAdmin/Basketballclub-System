@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from rosters.views import TeamViewSet, PlayerViewSet, ScheduleViewSet, TuneUpGameViewSet, DrafteeViewSet, NewsViewSet, StandingViewSet, ChangePasswordView, SiteSettingViewSet
+from rosters.views import TeamViewSet, PlayerViewSet, ScheduleViewSet, TuneUpGameViewSet, DrafteeViewSet, NewsViewSet, StandingViewSet, ChangePasswordView, SiteSettingViewSet, HeroImageViewSet, BallclubOfficerViewSet, AlbumViewSet
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -32,6 +32,9 @@ router.register(r'draftees', DrafteeViewSet)
 router.register(r'news', NewsViewSet)
 router.register(r'standings', StandingViewSet)
 router.register(r'site-settings', SiteSettingViewSet)
+router.register(r'hero-images', HeroImageViewSet)
+router.register(r'ballclub-officers', BallclubOfficerViewSet)
+router.register(r'albums', AlbumViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),

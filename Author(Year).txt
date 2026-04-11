@@ -1,0 +1,30 @@
+Author(Year)
+Botangen et al. (2025)
+Velasquez et al. (2024)
+Zaragosa et al. (2023)
+
+Objectives
+Develop a web-based ERMS for OSCA to centralize senior records.
+Develop OSCA-IMSA with analytics and QR code scanning
+Build a real-time senior information system for Batad, Iloilo
+
+Methodology
+Interview-based requirements gathering; MySQL/Laravel development; white-box evaluation.
+Agile development; dashboard design; ISO 25010-based user surveys.
+RAD model; three-tier architecture; feedback from users and IT experts.
+
+https://pinaycumvids.xyz/watch.php?id=cTzuXBAREe
+
+Research Gaps
+Focused on one OSCA office; no advanced analytics; scalability not addressed.
+Focused only on dashboard and local feedback; long-term system maintenance not discussed.
+Limited to one municipality; lacks integration with financial systems.
+
+Remarks
+Integrated modules (registration, reports, etc.); system rated highly usable, and secure..
+User-driven development produced high satisfaction; dashboard improved decision-making; adaptable for small offices.
+System supports real-time updates; rated “very good” for usability; ideal for small-scale adoption.
+
+XII
+XI
+X

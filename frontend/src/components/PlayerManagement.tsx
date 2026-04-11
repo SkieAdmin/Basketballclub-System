@@ -52,7 +52,8 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
                     position: p.position,
                     number: p.number,
                     teamId: p.team_id_slug,
-                    image: p.image || ""
+                    image: p.image || "",
+                    isCaptain: p.is_captain || false
                 })))
 
                 // Fetch Teams
@@ -74,7 +75,8 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
         position: "",
         number: 0,
         teamId: selectedTeamId || "",
-        image: ""
+        image: "",
+        isCaptain: false
     })
 
     useEffect(() => {
@@ -112,7 +114,8 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
                 position: player.position,
                 number: player.number,
                 teamId: player.teamId,
-                image: player.image
+                image: player.image,
+                isCaptain: (player as any).isCaptain || false
             })
         } else {
             setEditingPlayer(null)
@@ -122,7 +125,8 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
                 position: "",
                 number: 0,
                 teamId: selectedTeamId || (teams.length > 0 ? teams[0].team_id : ""),
-                image: ""
+                image: "",
+                isCaptain: false
             })
         }
         setIsModalOpen(true)
@@ -145,7 +149,8 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
             position: formData.position,
             number: formData.number,
             team: targetTeam.id,
-            image: formData.image
+            image: formData.image,
+            is_captain: formData.isCaptain
         }
 
         try {
@@ -182,7 +187,8 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
                     position: p.position,
                     number: p.number,
                     teamId: p.team_id_slug,
-                    image: p.image || p1
+                    image: p.image || p1,
+                    isCaptain: p.is_captain || false
                 })))
                 setIsModalOpen(false)
             } else {
@@ -266,7 +272,12 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
                                         <img src={player.image} alt="" className="w-full h-full object-contain object-bottom grayscale group-hover:grayscale-0 transition-all" />
                                     </div>
                                     <div>
-                                        <div className="text-[10px] font-black uppercase tracking-widest text-red-500">#{player.number}</div>
+                                        <div className="flex items-center gap-2">
+                                            <div className="text-[10px] font-black uppercase tracking-widest text-red-500">#{player.number}</div>
+                                            {(player as any).isCaptain && (
+                                                <span className="text-[8px] bg-red-600/20 text-red-500 px-2 py-0.5 rounded font-black uppercase tracking-widest border border-red-500/20">Captain</span>
+                                            )}
+                                        </div>
                                         <h3 className="text-xl font-black italic uppercase tracking-tighter">{player.firstName} {player.lastName}</h3>
                                     </div>
                                 </div>
@@ -361,6 +372,17 @@ export default function PlayerManagement({ selectedTeamId }: Props) {
                                     </option>
                                 ))}
                             </select>
+                        </div>
+
+                        <div className="flex items-center gap-3 bg-white/[0.02] p-6 rounded-2xl border border-white/10 mt-6">
+                            <input
+                                type="checkbox"
+                                checked={formData.isCaptain}
+                                onChange={e => setFormData({ ...formData, isCaptain: e.target.checked })}
+                                className="w-5 h-5 rounded accent-red-600 cursor-pointer shadow-xl border border-white/10"
+                                id="is_captain"
+                            />
+                            <Label htmlFor="is_captain" className="text-xs font-black uppercase tracking-widest cursor-pointer text-white">Team Captain</Label>
                         </div>
 
                         <Button type="submit" className="w-full bg-white text-black py-8 h-auto rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-gray-200 transition-all flex items-center justify-center gap-2 mt-4 shadow-xl">

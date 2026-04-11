@@ -7,6 +7,8 @@ import ScoreboardPage from "./components/ScoreboardPage"
 import DrafteePage from "./components/DrafteePage"
 import NewsPage from "./components/NewsPage"
 import StandingsPage from "./components/StandingsPage"
+import BallclubOfficerPage from "./components/BallclubOfficerPage"
+import AlbumPage from "./components/AlbumPage"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, ChevronDown, ShoppingBag, Calendar, Plus, Trophy, ChevronLeft, ChevronRight } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
@@ -327,8 +329,11 @@ function NewsCarousel() {
 function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isTeamsOpen, setIsTeamsOpen] = useState(false)
+  const [isMobileTeamsOpen, setIsMobileTeamsOpen] = useState(false)
   const [bgIndex, setBgIndex] = useState(0)
   const [teamIndex, setTeamIndex] = useState(0)
+  const [heroImages, setHeroImages] = useState<string[]>(TEAM_IMAGES)
+  const heroImagesLengthRef = useRef(TEAM_IMAGES.length)
   const [teams, setTeams] = useState<any[]>([])
   const [isJerseyModalOpen, setIsJerseyModalOpen] = useState(false)
   const [jerseys, setJerseys] = useState<any[]>([])
@@ -371,12 +376,27 @@ function Home() {
     }
     fetchTeams()
 
+    const fetchHeroImages = async () => {
+      try {
+        const res = await fetch('/api/hero-images/')
+        const data = await res.json()
+        const activeImages = data.filter((img: any) => img.is_active).map((img: any) => img.image)
+        if (activeImages.length > 0) {
+          setHeroImages(activeImages)
+          heroImagesLengthRef.current = activeImages.length
+        }
+      } catch (e) {
+        console.error("Hero images fetch failed", e)
+      }
+    }
+    fetchHeroImages()
+
     const bgTimer = setInterval(() => {
       setBgIndex((prev: number) => (prev + 1) % BACKGROUND_IMAGES.length)
     }, 5000)
 
     const teamTimer = setInterval(() => {
-      setTeamIndex((prev: number) => (prev + 1) % TEAM_IMAGES.length)
+      setTeamIndex((prev: number) => (prev + 1) % heroImagesLengthRef.current)
     }, 5000)
 
     const fetchSchedules = async () => {
@@ -540,7 +560,7 @@ function Home() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-10">
-            {['HOME', 'TEAMS', 'DRAFTEE', 'NEWS', 'SCHEDULES', 'SCOREBOARD', 'STANDINGS'].map((item) => (
+            {['HOME', 'TEAMS', 'DRAFTEE', 'NEWS', 'SCHEDULES', 'SCOREBOARD', 'STANDINGS', 'ALBUM', 'BALLCLUB OFFICER'].map((item) => (
               item === 'TEAMS' ? (
                 <div
                   key={item}
@@ -585,7 +605,7 @@ function Home() {
               ) : (
                 <Link
                   key={item}
-                  to={item === 'SCHEDULES' ? "/schedule" : item === 'SCOREBOARD' ? "/scoreboard" : item === 'STANDINGS' ? "/standings" : item === 'DRAFTEE' ? "/draftee" : item === 'NEWS' ? "/news" : "#"}
+                  to={item === 'SCHEDULES' ? "/schedule" : item === 'SCOREBOARD' ? "/scoreboard" : item === 'STANDINGS' ? "/standings" : item === 'DRAFTEE' ? "/draftee" : item === 'NEWS' ? "/news" : item === 'ALBUM' ? "/album" : item === 'BALLCLUB OFFICER' ? "/ballclub-officers" : "#"}
                   className="text-[11px] font-black tracking-[0.2em] text-gray-400 hover:text-white transition-all relative group py-2"
                 >
                   {item}
@@ -622,6 +642,74 @@ function Home() {
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="md:hidden overflow-hidden bg-background/95 backdrop-blur-xl border-t border-white/5"
+            >
+              <div className="flex flex-col px-8 py-6 gap-4">
+                {['HOME', 'TEAMS', 'DRAFTEE', 'NEWS', 'SCHEDULES', 'SCOREBOARD', 'STANDINGS', 'ALBUM', 'BALLCLUB OFFICER'].map((item) => (
+                  item === 'TEAMS' ? (
+                    <div key={item} className="flex flex-col gap-3 pb-2 border-b border-white/5">
+                      <div
+                        className="flex items-center justify-between cursor-pointer group py-2"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setIsMobileTeamsOpen(prev => !prev);
+                        }}
+                      >
+                        <span className="text-[11px] font-black tracking-[0.2em] text-gray-500 uppercase transition-colors group-hover:text-white">{item}</span>
+                        <ChevronDown size={14} className={`text-gray-500 group-hover:text-white transition-transform duration-300 ${isMobileTeamsOpen ? 'rotate-180' : ''}`} />
+                      </div>
+                      <AnimatePresence>
+                        {isMobileTeamsOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="flex flex-col gap-2 pl-4 pt-1 pb-2">
+                              {teams && teams.length > 0 ? (
+                                teams.map(team => (
+                                  <Link
+                                    key={team.team_id}
+                                    to={`/roster/${team.team_id}`}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="text-[10px] font-black tracking-widest text-gray-400 hover:text-white transition-colors py-1 block w-full"
+                                  >
+                                    {team.name.toUpperCase()}
+                                  </Link>
+                                ))
+                              ) : (
+                                <div className="text-[10px] font-black uppercase text-gray-600 tracking-widest italic py-1">Loading Teams...</div>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ) : (
+                    <Link
+                      key={item}
+                      to={item === 'SCHEDULES' ? "/schedule" : item === 'SCOREBOARD' ? "/scoreboard" : item === 'STANDINGS' ? "/standings" : item === 'DRAFTEE' ? "/draftee" : item === 'NEWS' ? "/news" : item === 'HOME' ? "/" : item === 'ALBUM' ? "/album" : item === 'BALLCLUB OFFICER' ? "/ballclub-officers" : "#"}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-[11px] font-black tracking-[0.2em] text-white hover:text-red-500 transition-colors py-2 border-b border-white/5"
+                    >
+                      {item}
+                    </Link>
+                  )
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       {/* Hero Section Redesign */}
@@ -705,7 +793,7 @@ function Home() {
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={teamIndex}
-                    src={TEAM_IMAGES[teamIndex]}
+                    src={heroImages[teamIndex]}
                     alt="San Rio Elite"
                     initial={{ opacity: 0, scale: 1.2, filter: 'blur(30px)' }}
                     animate={{ opacity: 1, scale: 1.05, filter: 'blur(0px)' }}
@@ -1040,6 +1128,8 @@ function App() {
       <Route path="/draftee" element={<DrafteePage />} />
       <Route path="/news" element={<NewsPage />} />
       <Route path="/standings" element={<StandingsPage />} />
+      <Route path="/album" element={<AlbumPage />} />
+      <Route path="/ballclub-officers" element={<BallclubOfficerPage />} />
     </Routes>
   )
 }

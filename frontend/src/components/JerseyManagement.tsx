@@ -106,25 +106,25 @@ export default function JerseyManagement() {
 
     return (
         <div className="space-y-8">
-            <div className="flex items-center justify-between">
-                <div className="flex gap-8 items-end">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="flex flex-col sm:flex-row gap-4 md:gap-8 items-start sm:items-end w-full md:w-auto">
                     <div>
-                        <h1 className="text-4xl font-black italic uppercase tracking-tighter">Jersey Management</h1>
-                        <p className="text-gray-500 font-medium">Manage jerseys and view customer orders.</p>
+                        <h1 className="text-3xl md:text-4xl font-black italic uppercase tracking-tighter">Jersey Management</h1>
+                        <p className="text-gray-500 font-medium text-sm md:text-base">Manage jerseys and view customer orders.</p>
                     </div>
 
-                    <div className="flex bg-white/5 p-1 rounded-2xl border border-white/5">
+                    <div className="flex bg-white/5 p-1 rounded-2xl border border-white/5 w-full sm:w-auto shadow-inner overflow-x-auto overflow-y-hidden">
                         <Button
                             variant="ghost"
                             onClick={() => setActiveView('Jerseys')}
-                            className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all h-auto ${activeView === 'Jerseys' ? 'bg-red-600 text-white shadow-lg hover:bg-red-700 hover:text-white' : 'text-gray-500 hover:text-white hover:bg-white/10'}`}
+                            className={`flex-1 sm:flex-none px-4 md:px-6 py-2 md:py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all h-auto whitespace-nowrap ${activeView === 'Jerseys' ? 'bg-red-600 text-white shadow-lg hover:bg-red-700 hover:text-white' : 'text-gray-500 hover:text-white hover:bg-white/10'}`}
                         >
                             Catalog
                         </Button>
                         <Button
                             variant="ghost"
                             onClick={() => setActiveView('Orders')}
-                            className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all h-auto ${activeView === 'Orders' ? 'bg-red-600 text-white shadow-lg hover:bg-red-700 hover:text-white' : 'text-gray-500 hover:text-white hover:bg-white/10'}`}
+                            className={`flex-1 sm:flex-none px-4 md:px-6 py-2 md:py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all h-auto whitespace-nowrap ${activeView === 'Orders' ? 'bg-red-600 text-white shadow-lg hover:bg-red-700 hover:text-white' : 'text-gray-500 hover:text-white hover:bg-white/10'}`}
                         >
                             Orders {orders.length > 0 && <span className="ml-1 bg-white/20 px-1.5 py-0.5 rounded-md text-[8px]">{orders.length}</span>}
                         </Button>
@@ -134,7 +134,7 @@ export default function JerseyManagement() {
                 {activeView === 'Jerseys' && (
                     <Button
                         onClick={() => setIsAdding(true)}
-                        className="flex items-center gap-2 px-8 py-7 h-auto bg-red-600 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-red-700 transition-all shadow-[0_0_30px_rgba(220,38,38,0.3)]"
+                        className="w-full md:w-auto flex justify-center items-center gap-2 px-8 py-4 md:py-7 h-auto bg-red-600 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-red-700 transition-all shadow-[0_0_30px_rgba(220,38,38,0.3)] shrink-0"
                     >
                         <Plus size={18} />
                         Add Jersey
@@ -189,10 +189,10 @@ export default function JerseyManagement() {
                     ) : (
                         Array.from(new Set(orders.map(o => o.jerseyName))).map(jerseyName => (
                             <div key={jerseyName} className="space-y-6">
-                                <div className="flex items-center gap-4">
-                                    <h2 className="text-2xl font-black italic uppercase tracking-tight text-red-500">{jerseyName}</h2>
-                                    <div className="h-[1px] flex-grow bg-white/5" />
-                                    <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest whitespace-nowrap">
+                                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+                                    <h2 className="text-xl sm:text-2xl font-black italic uppercase tracking-tight text-red-500">{jerseyName}</h2>
+                                    <div className="hidden sm:block h-[1px] flex-grow bg-white/5" />
+                                    <span className="text-[10px] sm:text-[10px] font-black text-gray-600 uppercase tracking-widest whitespace-nowrap">
                                         {orders.filter(o => o.jerseyName === jerseyName).length} Order(s)
                                     </span>
                                 </div>
@@ -201,27 +201,27 @@ export default function JerseyManagement() {
                                     {orders
                                         .filter(o => o.jerseyName === jerseyName)
                                         .map((order) => (
-                                            <div key={order.id} className={`rounded-2xl p-6 flex flex-wrap items-center justify-between gap-6 group transition-all border ${order.isPaid
+                                            <div key={order.id} className={`rounded-2xl p-4 md:p-6 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-6 group transition-all border ${order.isPaid
                                                 ? 'bg-gradient-to-r from-green-600/20 via-green-600/5 to-transparent border-green-500/30'
                                                 : 'bg-white/5 border-white/10 hover:border-red-500/30'}`}>
-                                                <div className="flex items-center gap-8">
+                                                <div className="flex items-center justify-between w-full xl:w-auto gap-4 md:gap-8">
                                                     <div>
                                                         <p className="text-[8px] font-black text-gray-600 uppercase tracking-[0.2em] mb-1">Print Name</p>
                                                         <p className="text-lg font-black italic uppercase text-white tracking-tight">{order.printName}</p>
                                                     </div>
-                                                    <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-red-500/30 transition-colors">
+                                                    <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-red-500/30 transition-colors shrink-0">
                                                         <p className="text-xl font-black text-red-500">{order.number}</p>
                                                     </div>
                                                 </div>
 
-                                                <div className="flex items-center gap-12">
-                                                    <div>
+                                                <div className="flex flex-wrap md:flex-nowrap items-center gap-6 md:gap-12 w-full xl:w-auto">
+                                                    <div className="w-[calc(50%-12px)] md:w-auto">
                                                         <p className="text-[8px] font-black text-gray-600 uppercase tracking-[0.2em] mb-1">Type</p>
-                                                        <span className="px-3 py-1 bg-red-600/10 text-red-500 border border-red-500/20 rounded-md text-[10px] font-black uppercase tracking-wider text-center">
+                                                        <span className="inline-block px-3 py-1 bg-red-600/10 text-red-500 border border-red-500/20 rounded-md text-[10px] font-black uppercase tracking-wider text-center">
                                                             {order.type}
                                                         </span>
                                                     </div>
-                                                    <div>
+                                                    <div className="w-[calc(50%-12px)] md:w-auto">
                                                         <p className="text-[8px] font-black text-gray-600 uppercase tracking-[0.2em] mb-1">Size</p>
                                                         <div className="flex flex-col">
                                                             <p className="text-sm font-black text-white">
@@ -232,18 +232,18 @@ export default function JerseyManagement() {
                                                             )}
                                                         </div>
                                                     </div>
-                                                    <div>
+                                                    <div className="w-full md:w-auto flex-grow">
                                                         <p className="text-[8px] font-black text-gray-600 uppercase tracking-[0.2em] mb-1">Date</p>
                                                         <p className="text-sm font-black text-gray-400">{order.date}</p>
                                                     </div>
-                                                    <div className="flex items-center gap-2">
+                                                    <div className="flex items-center gap-2 w-full md:w-auto justify-end mt-2 md:mt-0 pt-4 md:pt-0 border-t md:border-0 border-white/5">
                                                         <button
                                                             disabled={order.isPaid}
                                                             onClick={(e) => {
                                                                 e.stopPropagation();
                                                                 togglePaid(order.id);
                                                             }}
-                                                            className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all h-auto border relative z-50 ${order.isPaid
+                                                            className={`flex-1 md:flex-none px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all h-auto border relative z-50 text-center ${order.isPaid
                                                                 ? 'bg-green-600 border-green-600 text-white shadow-[0_0_20px_rgba(34,197,94,0.3)] cursor-default'
                                                                 : 'bg-white/5 border-white/10 text-gray-500 hover:text-white hover:bg-white/10 cursor-pointer'}`}
                                                         >
@@ -251,7 +251,7 @@ export default function JerseyManagement() {
                                                         </button>
                                                         <button
                                                             onClick={() => deleteOrder(order.id)}
-                                                            className="p-3 bg-red-600/10 text-red-500 rounded-xl opacity-0 group-hover:opacity-100 transition-all hover:bg-red-600 hover:text-white"
+                                                            className="p-3 bg-red-600/10 text-red-500 rounded-xl md:opacity-0 group-hover:opacity-100 transition-all hover:bg-red-600 hover:text-white shrink-0"
                                                         >
                                                             <Trash2 size={16} />
                                                         </button>
@@ -267,9 +267,9 @@ export default function JerseyManagement() {
             )}
 
             <Dialog open={isAdding} onOpenChange={setIsAdding}>
-                <DialogContent className="max-w-lg bg-[#0a0a0a] border-white/10 rounded-[2.5rem] p-10 shadow-2xl overflow-hidden">
-                    <DialogHeader className="mb-8">
-                        <DialogTitle className="text-3xl font-black italic uppercase tracking-tighter text-white">Add New Jersey</DialogTitle>
+                <DialogContent className="max-w-[calc(100vw-2rem)] md:max-w-lg bg-[#0a0a0a] border-white/10 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-10 shadow-2xl overflow-hidden">
+                    <DialogHeader className="mb-6 md:mb-8">
+                        <DialogTitle className="text-2xl md:text-3xl font-black italic uppercase tracking-tighter text-white">Add New Jersey</DialogTitle>
                     </DialogHeader>
 
                     <div className="space-y-6">

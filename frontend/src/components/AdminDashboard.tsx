@@ -11,7 +11,10 @@ import {
     ChevronDown,
     Plus,
     Shirt,
-    Zap
+    Zap,
+    Menu,
+    X,
+    Camera
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -27,8 +30,11 @@ import TuneUpManagement from "./TuneUpManagement"
 import DrafteeManagement from "./DrafteeManagement"
 import NewsManagement from "./NewsManagement"
 import StandingsManagement from "./StandingsManagement"
+import HeroImageManagement from "./HeroImageManagement"
+import BallclubOfficerManagement from "./BallclubOfficerManagement"
+import AlbumManagement from "./AlbumManagement"
 import SiteConfig from "./SiteConfig"
-import { UserCheck, Newspaper, ListTodo, Lock, Eye, EyeOff } from "lucide-react"
+import { UserCheck, Newspaper, ListTodo, Lock, Eye, EyeOff, Video } from "lucide-react"
 import {
     Dialog,
     DialogContent,
@@ -41,6 +47,7 @@ import { Label } from "@/components/ui/label"
 
 export default function AdminDashboard() {
     const [isTeamsOpen, setIsTeamsOpen] = useState(false)
+    const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
     const [activeTab, setActiveTab] = useState(() => localStorage.getItem('admin_active_tab') || "Dashboard")
     const [selectedTeamId, setSelectedTeamId] = useState<string | null>(() => localStorage.getItem('admin_selected_team_id'))
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false)
@@ -101,6 +108,12 @@ export default function AdminDashboard() {
                 return <DrafteeManagement />
             case "Standings":
                 return <StandingsManagement />
+            case "Hero Images":
+                return <HeroImageManagement />
+            case "Ballclub Officers":
+                return <BallclubOfficerManagement />
+            case "Albums":
+                return <AlbumManagement />
             case "Site Config":
                 return <SiteConfig />
             case "Dashboard":
@@ -118,21 +131,39 @@ export default function AdminDashboard() {
     }
 
     return (
-        <div className="min-h-screen bg-[#080808] text-white font-sans flex">
+        <div className="min-h-screen bg-[#080808] text-white font-sans flex text-sm sm:text-base">
+            {/* Mobile Sidebar Overlay */}
+            <AnimatePresence>
+                {isMobileSidebarOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setIsMobileSidebarOpen(false)}
+                        className="fixed inset-0 bg-black/80 z-40 md:hidden backdrop-blur-sm"
+                    />
+                )}
+            </AnimatePresence>
+
             {/* Sidebar */}
-            <aside className="w-60 bg-black border-r border-white/5 flex flex-col fixed inset-y-0 z-50 rounded-r-[2rem] shadow-[20px_0_50px_rgba(0,0,0,0.5)]">
-                <div className="p-7 pb-4 flex items-center gap-3">
-                    <div className="w-9 h-9 relative">
-                        <div className="absolute inset-0 bg-red-600/20 rounded-lg blur-lg" />
-                        <img src={logo} alt="Logo" className="w-full h-full relative z-10 drop-shadow-2xl" />
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-base font-black italic tracking-tighter leading-none whitespace-nowrap text-white">SAN RIO</span>
-                        <div className="flex flex-col mt-0.5">
-                            <span className="text-[6.5px] uppercase tracking-[0.4em] text-red-600 font-black leading-none">BASKETBALL</span>
-                            <span className="text-[6.5px] uppercase tracking-[0.4em] text-red-600 font-black leading-none mt-0.5">CLUB</span>
+            <aside className={`w-64 bg-black border-r border-white/5 flex flex-col fixed inset-y-0 left-0 z-50 shadow-[20px_0_50px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-in-out md:translate-x-0 ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className="p-7 pb-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 relative">
+                            <div className="absolute inset-0 bg-red-600/20 rounded-lg blur-lg" />
+                            <img src={logo} alt="Logo" className="w-full h-full relative z-10 drop-shadow-2xl" />
+                        </div>
+                        <div className="flex flex-col">
+                            <span className="text-base font-black italic tracking-tighter leading-none whitespace-nowrap text-white">SAN RIO</span>
+                            <div className="flex flex-col mt-0.5">
+                                <span className="text-[6.5px] uppercase tracking-[0.4em] text-red-600 font-black leading-none">BASKETBALL</span>
+                                <span className="text-[6.5px] uppercase tracking-[0.4em] text-red-600 font-black leading-none mt-0.5">CLUB</span>
+                            </div>
                         </div>
                     </div>
+                    <button onClick={() => setIsMobileSidebarOpen(false)} className="md:hidden text-gray-500 hover:text-white">
+                        <X size={20} />
+                    </button>
                 </div>
 
                 <nav className="flex-grow px-4 space-y-1.5 mt-4 overflow-y-auto custom-scrollbar pb-10">
@@ -147,6 +178,9 @@ export default function AdminDashboard() {
                         { label: "Draftees", icon: UserCheck },
                         { label: "News", icon: Newspaper },
                         { label: "Standings", icon: ListTodo },
+                        { label: "Hero Images", icon: Camera },
+                        { label: "Ballclub Officers", icon: UserCheck },
+                        { label: "Albums", icon: Video },
                         { label: "Site Config", icon: LayoutDashboard },
                         { label: "Settings", icon: Settings },
                     ].map((item: any) => (
@@ -156,8 +190,10 @@ export default function AdminDashboard() {
                                 onClick={() => {
                                     if (item.label === "Settings") {
                                         setIsPasswordModalOpen(true)
+                                        setIsMobileSidebarOpen(false)
                                         return
                                     }
+                                    if (!item.isDropdown) setIsMobileSidebarOpen(false)
                                     setActiveTab(item.label)
                                     if (item.label === "Players") setSelectedTeamId(null)
                                     if (item.isDropdown) setIsTeamsOpen(!isTeamsOpen)
@@ -188,7 +224,10 @@ export default function AdminDashboard() {
                                         >
                                             <Button
                                                 variant="ghost"
-                                                onClick={() => setActiveTab("Teams")}
+                                                onClick={() => {
+                                                    setActiveTab("Teams")
+                                                    setIsMobileSidebarOpen(false)
+                                                }}
                                                 className="w-full text-left text-[10px] font-black uppercase tracking-widest text-red-500 py-6 h-auto pl-9 rounded-xl transition-colors hover:bg-white/5 flex items-center gap-3 justify-start"
                                             >
                                                 <Plus size={12} /> Manage All Teams
@@ -202,6 +241,7 @@ export default function AdminDashboard() {
                                                         onClick={() => {
                                                             setActiveTab("Players")
                                                             setSelectedTeamId(team.team_id)
+                                                            setIsMobileSidebarOpen(false)
                                                         }}
                                                         className={`w-full text-left text-[10px] font-black uppercase tracking-widest py-6 h-auto pl-9 rounded-xl transition-colors hover:bg-white/5 justify-start ${selectedTeamId === team.team_id && activeTab === "Players" ? "text-red-500" : "text-gray-500 hover:text-white hover:bg-white/5"}`}
                                                     >
@@ -228,23 +268,29 @@ export default function AdminDashboard() {
             </aside>
 
             {/* Main Content */}
-            <main className="flex-grow ml-60">
+            <main className="flex-grow w-full md:ml-64 min-w-0 transition-all duration-300">
                 {/* Header */}
-                <header className="h-24 px-10 border-b border-white/5 flex items-center justify-between bg-black/50 backdrop-blur-xl sticky top-0 z-40">
-                    <div className="relative group w-96">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-red-500 transition-colors z-10" size={18} />
-                        <Input
-                            type="text"
-                            placeholder="Search tournaments, players..."
-                            className="w-full bg-white/5 border-white/10 rounded-2xl py-6 pl-12 pr-4 text-sm font-bold transition-all text-white"
-                        />
+                <header className="h-24 px-6 md:px-10 border-b border-white/5 flex items-center justify-between bg-black/50 backdrop-blur-xl sticky top-0 z-30">
+                    <div className="flex items-center gap-4 w-full">
+                        <button
+                            className="md:hidden text-white p-2.5 bg-white/5 border border-white/10 rounded-xl"
+                            onClick={() => setIsMobileSidebarOpen(true)}
+                        >
+                            <Menu size={20} />
+                        </button>
+                        <div className="relative group w-full md:max-w-sm ml-auto md:ml-0">
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-red-500 transition-colors z-10" size={18} />
+                            <Input
+                                type="text"
+                                placeholder="Search here..."
+                                className="w-full bg-white/5 border-white/10 rounded-2xl py-6 pl-12 pr-4 text-sm font-bold transition-all text-white"
+                            />
+                        </div>
                     </div>
-
-
                 </header>
 
                 {/* Content Area */}
-                <div className="p-10">
+                <div className="p-4 md:p-10 w-full overflow-hidden">
                     {renderContent()}
                 </div>
             </main>

@@ -2,11 +2,11 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.contrib.auth.models import User
-from .models import Team, Player, Schedule, TuneUpGame, Draftee, News, Standing, SiteSetting
+from .models import Team, Player, Schedule, TuneUpGame, Draftee, News, Standing, SiteSetting, HeroImage, BallclubOfficer, Album
 from .serializers import (
     TeamSerializer, PlayerSerializer, ScheduleSerializer, 
     TuneUpGameSerializer, DrafteeSerializer, NewsSerializer, StandingSerializer,
-    SiteSettingSerializer
+    SiteSettingSerializer, HeroImageSerializer, BallclubOfficerSerializer, AlbumSerializer
 )
 
 class NewsViewSet(viewsets.ModelViewSet):
@@ -64,4 +64,19 @@ class ChangePasswordView(APIView):
 class SiteSettingViewSet(viewsets.ModelViewSet):
     queryset = SiteSetting.objects.all()
     serializer_class = SiteSettingSerializer
+    permission_classes = [permissions.AllowAny]
+
+class HeroImageViewSet(viewsets.ModelViewSet):
+    queryset = HeroImage.objects.all().order_by('-created_at')
+    serializer_class = HeroImageSerializer
+    permission_classes = [permissions.AllowAny]
+
+class BallclubOfficerViewSet(viewsets.ModelViewSet):
+    queryset = BallclubOfficer.objects.all().order_by('id')
+    serializer_class = BallclubOfficerSerializer
+    permission_classes = [permissions.AllowAny]
+
+class AlbumViewSet(viewsets.ModelViewSet):
+    queryset = Album.objects.all().order_by('-created_at')
+    serializer_class = AlbumSerializer
     permission_classes = [permissions.AllowAny]

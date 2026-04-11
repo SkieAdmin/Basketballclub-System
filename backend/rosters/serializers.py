@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Team, Player, Schedule, TuneUpGame, Draftee, News, Standing, SiteSetting
+from .models import Team, Player, Schedule, TuneUpGame, Draftee, News, Standing, SiteSetting, HeroImage, BallclubOfficer, Album
 
 class NewsSerializer(serializers.ModelSerializer):
     class Meta:
@@ -43,7 +43,7 @@ class PlayerSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Player
-        fields = ['id', 'first_name', 'last_name', 'position', 'number', 'team', 'team_name', 'team_id_slug', 'image']
+        fields = ['id', 'first_name', 'last_name', 'position', 'number', 'team', 'team_name', 'team_id_slug', 'image', 'is_captain']
 
 class TeamSerializer(serializers.ModelSerializer):
     players = PlayerSerializer(many=True, read_only=True)
@@ -67,3 +67,18 @@ class SiteSettingSerializer(serializers.ModelSerializer):
     class Meta:
         model = SiteSetting
         fields = ['id', 'key', 'value']
+
+class HeroImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HeroImage
+        fields = ['id', 'image', 'is_active', 'created_at']
+
+class BallclubOfficerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = BallclubOfficer
+        fields = ['id', 'full_name', 'position', 'image', 'created_at']
+
+class AlbumSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Album
+        fields = ['id', 'title', 'video_url', 'description', 'created_at']

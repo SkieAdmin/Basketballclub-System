@@ -141,3 +141,6 @@ SIMPLE_JWT = {
     'SIGNING_KEY': SECRET_KEY,
     'AUTH_HEADER_TYPES': ('Bearer',),
 }
+
+# Allow large file uploads (e.g. 100MB videos)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 104857600

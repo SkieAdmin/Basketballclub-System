@@ -18,6 +18,7 @@ class Player(models.Model):
     number = models.IntegerField()
     team = models.ForeignKey(Team, related_name='players', on_delete=models.CASCADE)
     image = models.TextField(null=True, blank=True) # Can store base64 or path
+    is_captain = models.BooleanField(default=False)
 
     def __str__(self):
         return f"{self.first_name} {self.last_name} ({self.team.name})"
@@ -87,3 +88,30 @@ class SiteSetting(models.Model):
 
     def __str__(self):
         return f"{self.key}: {self.value}"
+
+class HeroImage(models.Model):
+    image = models.TextField() # Base64 string or URL
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Hero Image {self.id}"
+
+class BallclubOfficer(models.Model):
+    full_name = models.CharField(max_length=200)
+    position = models.CharField(max_length=200)
+    image = models.TextField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+    def __str__(self):
+        return f"{self.full_name} - {self.position}"
+
+class Album(models.Model):
+    title = models.CharField(max_length=200, blank=True, null=True)
+    video_url = models.TextField() # Base64 or URL or embed code
+    description = models.TextField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title or f"Album {self.id}"

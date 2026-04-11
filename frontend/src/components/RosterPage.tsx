@@ -32,11 +32,17 @@ export default function RosterPage() {
                     position: p.position,
                     number: p.number,
                     teamId: p.team_id_slug,
-                    image: p.image || ""
+                    image: p.image || "",
+                    isCaptain: p.is_captain || false
                 }))
 
                 const filtered = formattedPlayers.filter((p: any) => p.teamId === teamId)
-                setPlayers(filtered)
+                const sorted = filtered.sort((a: any, b: any) => {
+                    if (a.isCaptain && !b.isCaptain) return -1;
+                    if (!a.isCaptain && b.isCaptain) return 1;
+                    return 0;
+                });
+                setPlayers(sorted)
             } catch (error) {
                 console.error("Failed to fetch roster data:", error)
             } finally {
@@ -54,27 +60,27 @@ export default function RosterPage() {
         <div className="min-h-screen bg-[#050505] text-white font-sans pb-24 selection:bg-red-600/30">
             {/* Header / Sub-Nav */}
             <div className="bg-[#0a0a0a]/80 backdrop-blur-2xl border-b border-white/5 sticky top-0 z-50">
-                <div className="max-w-7xl mx-auto px-6 h-20 grid grid-cols-3 items-center">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0 md:h-20">
                     {/* Left: Back Link */}
-                    <div className="flex justify-start">
-                        <Link to="/" className="flex items-center gap-2 group text-gray-400 hover:text-white transition-all">
+                    <div className="flex justify-start w-full md:w-auto">
+                        <Link to="/" className="inline-flex items-center gap-2 group text-gray-400 hover:text-white transition-all md:bg-transparent px-3 py-1.5 md:p-0 rounded-lg bg-white/5">
                             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Back to Arena</span>
                         </Link>
                     </div>
 
                     {/* Center: Team Title */}
-                    <div className="flex items-center justify-center gap-4">
-                        <div className="w-10 h-10 flex items-center justify-center p-1.5 bg-white/5 rounded-xl border border-white/10 shadow-2xl">
+                    <div className="flex items-center justify-center gap-3 md:gap-4 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
+                        <div className="w-10 h-10 flex shrink-0 items-center justify-center p-1.5 bg-white/5 rounded-xl border border-white/10 shadow-2xl">
                             <img src={displayLogo} alt="Logo" className="w-full h-full object-contain" />
                         </div>
-                        <h1 className="text-xl md:text-2xl font-black italic tracking-tighter uppercase whitespace-nowrap">
+                        <h1 className="text-xl md:text-2xl font-black italic tracking-tighter uppercase whitespace-nowrap overflow-hidden text-ellipsis">
                             {teamDisplayName} <span className="text-gray-500">Roster</span>
                         </h1>
                     </div>
 
                     {/* Right: Empty for balance */}
-                    <div />
+                    <div className="hidden md:block w-32" />
                 </div>
             </div>
 
@@ -99,7 +105,7 @@ export default function RosterPage() {
                                 initial={{ opacity: 0, y: 30 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: index * 0.1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                                className="flex flex-col group"
+                                className={`flex flex-col group ${player.isCaptain ? 'col-span-1 md:col-span-2 lg:col-span-3 max-w-[22rem] mx-auto w-full pb-8 md:pb-12' : ''}`}
                             >
                                 {/* Player Identity Block */}
                                 <div className="flex items-start gap-4 mb-4 px-2">
@@ -109,6 +115,9 @@ export default function RosterPage() {
                                     <div className="flex flex-col mt-0.5">
                                         <div className="flex items-center gap-2">
                                             <span className="text-gray-500 text-[8px] font-black uppercase tracking-[0.2em]">{player.firstName}</span>
+                                            {player.isCaptain && (
+                                                <span className="text-[7px] font-black uppercase tracking-widest bg-red-600/20 text-red-500 border border-red-500/20 px-1.5 py-0.5 rounded leading-none flex items-center h-auto">CAPTAIN</span>
+                                            )}
                                         </div>
                                         <span className="text-xl md:text-2xl font-black uppercase tracking-tighter leading-none mt-1 group-hover:text-red-600 transition-colors">
                                             {player.lastName}

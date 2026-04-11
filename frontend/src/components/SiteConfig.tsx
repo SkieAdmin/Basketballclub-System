@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { Save, AlertCircle, CheckCircle2, Megaphone } from "lucide-react"
+import { Save, AlertCircle, Check, Megaphone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -125,7 +125,7 @@ export default function SiteConfig() {
 
                         {success && (
                             <div className="flex items-center gap-3 bg-green-500/10 border border-green-500/20 text-green-500 text-[10px] font-black uppercase tracking-widest py-4 px-6 rounded-2xl">
-                                <CheckCircle2 size={16} />
+                                <Check size={16} />
                                 {success}
                             </div>
                         )}
